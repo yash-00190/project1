@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ContractGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">
+          <div class="shield-icon">🛡️</div>
+          <div class="brand">
+            <h1>ContractGuard</h1>
+            <span class="version">v3.1</span>
+          </div>
+        </div>
+        <div class="status-badge" id="serverStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking...</span>
+        </div>
+      </div>
+      <p class="tagline">AI-Powered Privacy Policy Analyzer</p>
+    </header>
+
+    <!-- Quick Stats -->
+    <div class="quick-stats" id="quickStats">
+      <div class="stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-info">
+          <span class="stat-value" id="totalScans">0</span>
+          <span class="stat-label">Scans</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⭐</span>
+        <div class="stat-info">
+          <span class="stat-value" id="avgScore">--</span>
+          <span class="stat-label">Avg Score</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🕐</span>
+        <div class="stat-info">
+          <span class="stat-value" id="lastScan">Never</span>
+          <span class="stat-label">Last Scan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Scan Section -->
+    <main class="main-section">
+      <button id="scanBtn" class="scan-button">
+        <div class="btn-content">
+          <span class="scan-icon">🔍</span>
+          <span class="scan-text">Analyze Current Page</span>
+        </div>
+        <div class="btn-loader" id="btnLoader">
+          <div class="spinner"></div>
+          <span>Analyzing...</span>
+        </div>
+        <div class="btn-progress" id="btnProgress"></div>
+      </button>
+
+      <!-- Scan Options -->
+      <div class="scan-options">
+        <label class="option-toggle" title="Enable for more thorough privacy analysis">
+          <input type="checkbox" id="deepScan">
+          <span class="toggle-switch"></span>
+          <span class="option-label">
+            <strong>Deep Analysis</strong>
+            <small>More thorough scanning</small>
+          </span>
+        </label>
+        
+        <label class="option-toggle" title="Highlight risky clauses on the page">
+          <input type="checkbox" id="autoHighlight" checked>
+          <span class="toggle-switch"></span>
+          <span class="option-label">
+            <strong>Auto-Highlight</strong>
+            <small>Mark risky content</small>
+          </span>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <button class="action-btn" id="historyBtn" title="View scan history">
+          <span class="action-icon">📋</span>
+          <span>History</span>
+        </button>
+        <button class="action-btn" id="settingsBtn" title="Extension settings">
+          <span class="action-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+        <button class="action-btn" id="exportBtn" title="Export data as JSON">
+          <span class="action-icon">💾</span>
+          <span>Export</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Dynamic Content Containers -->
+    <div id="result" class="panel result-panel"></div>
+
+    <!-- History Panel (Slide-in) -->
+    <div id="historyPanel" class="slide-panel">
+      <div class="panel-header">
+        <h3>Scan History</h3>
+        <button class="close-btn">✕</button>
+      </div>
+      <div class="panel-content history-list" id="historyList">
+        <!-- History items will be injected here -->
+      </div>
+    </div>
+
+    <!-- Settings Panel (Slide-in) -->
+    <div id="settingsPanel" class="slide-panel">
+      <div class="panel-header">
+        <h3>Settings</h3>
+        <button class="close-btn">✕</button>
+      </div>
+      <div class="panel-content settings-list" id="settingsList">
+        <!-- Settings items will be injected here -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-status" id="statusText">Ready to analyze</span>
+      <span class="footer-time" id="processingTime"></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
